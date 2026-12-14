@@ -53,7 +53,7 @@ components/
   blueprint/              Drawing primitives: SheetHeading, Dimension, MeasuredDimension, Balloon,
                           CropMarks/Grips, Stamp
   layout/                 Navbar (title block), MobileMenu (native <dialog> "drawing register"),
-                          DrawingFrame + CursorReadout (desktop frame), Footer, Wordmark
+                          DrawingFrame + CursorReadout, PrecisionCursor, Footer, Wordmark
   sections/               One folder/file per home-page section
   projects/               ProjectSheet (card), ProjectDetail, ProjectLinks, ProjectToc, CoverFallback
   ui/                     Button, ResumeButton, SocialLinks, Placeholder, TechTags, SectionLink
@@ -224,6 +224,10 @@ status bar with live cursor coordinates. It's decorative, hidden from assistive 
 never intercepts clicks.
 
 ## Motion and accessibility
+
+- A CAD precision cursor adds corner markers, interactive hover feedback and an `Open` label over
+  project covers. It never hides the native cursor, is disabled for reduced motion and touch-only
+  devices, and stays out of text inputs and native dialogs.
 
 - Motion for React powers the plotter-style reveals (a clip sweep led by a cyan scan line), typed
   headings with redlines that pen themselves in, drawn dimension lines, rubber stamps, the CAD

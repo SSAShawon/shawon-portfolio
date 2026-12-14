@@ -4,7 +4,7 @@ import { useMotionValue, useReducedMotion, useSpring, useTransform } from "motio
 import * as m from "motion/react-m";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type PointerEvent, type ReactNode } from "react";
+import type { PointerEvent, ReactNode } from "react";
 import { CropMarks } from "@/components/blueprint/CropMarks";
 import { EASE_IN_OUT_QUART } from "@/components/motion/easing";
 import { SharedCover } from "@/components/motion/PageTransition";
@@ -59,7 +59,6 @@ export function ProjectSheet({
   fallback,
 }: ProjectSheetProps) {
   const reduceMotion = useReducedMotion();
-  const [hovering, setHovering] = useState(false);
   const href = `/projects/${slug}`;
   const titleId = `project-${slug}-title`;
 
@@ -70,15 +69,11 @@ export function ProjectSheet({
   const smoothY = useSpring(pointerY, { stiffness: 110, damping: 20, mass: 0.6 });
   const imageX = useTransform(smoothX, [-0.5, 0.5], [12, -12]);
   const imageY = useTransform(smoothY, [-0.5, 0.5], [9, -9]);
-  const cursorX = useMotionValue(0);
-  const cursorY = useMotionValue(0);
 
   const trackPointer = (event: PointerEvent<HTMLAnchorElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     pointerX.set((event.clientX - rect.left) / rect.width - 0.5);
     pointerY.set((event.clientY - rect.top) / rect.height - 0.5);
-    cursorX.set(event.clientX - rect.left);
-    cursorY.set(event.clientY - rect.top);
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLAnchorElement>) => {
@@ -86,18 +81,15 @@ export function ProjectSheet({
     trackPointer(event);
   };
 
-  // Also position on enter: when the page scrolls under a still mouse there
-  // is no pointermove, and the badge must not appear at the corner.
+  // Also position on enter when the page scrolls under a still mouse.
   const handlePointerEnter = (event: PointerEvent<HTMLAnchorElement>) => {
     if (event.pointerType !== "mouse" || reduceMotion) return;
     trackPointer(event);
-    setHovering(true);
   };
 
   const handlePointerLeave = () => {
     pointerX.set(0);
     pointerY.set(0);
-    setHovering(false);
   };
 
   const develop = { duration: reduceMotion ? 0 : 1.5, delay: reduceMotion ? 0 : 0.25, ease: EASE_IN_OUT_QUART };
@@ -131,6 +123,7 @@ export function ProjectSheet({
         {/* Decorative duplicate link — the "View Details" button is the accessible one. */}
         <Link
           href={href}
+          data-cursor="open"
           tabIndex={-1}
           aria-hidden="true"
           transitionTypes={["nav-forward"]}
@@ -200,22 +193,6 @@ export function ProjectSheet({
             </span>
           </div>
 
-          {/* Cursor badge (mouse only) */}
-          <m.span
-            aria-hidden="true"
-            style={{ x: cursorX, y: cursorY }}
-            initial={false}
-            animate={{ scale: hovering ? 1 : 0.6, opacity: hovering ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
-            className="pointer-events-none absolute left-0 top-0 z-10 hidden pointer-fine:block"
-          >
-            <span className="absolute -left-6 top-0 h-px w-12 bg-cyan" />
-            <span className="absolute -top-6 left-0 h-12 w-px bg-cyan" />
-            <span className="eyebrow absolute left-3 top-3 flex items-center gap-1.5 whitespace-nowrap bg-cyan px-2 py-1 text-ink">
-              Open dwg
-              <ButtonArrow direction="up-right" className="size-3" />
-            </span>
-          </m.span>
         </Link>
 
         {/* Title block */}

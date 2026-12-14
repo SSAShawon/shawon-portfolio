@@ -62,7 +62,7 @@ export default function ProjectsPage() {
                         <span className="font-mono text-3xl leading-none text-cyan/70 md:text-4xl">{pad(index + 1)}</span>
                         <span className="eyebrow text-muted lg:hidden">{number}</span>
                       </div>
-                      <Link href={`/projects/${project.slug}`} transitionTypes={["nav-forward"]} aria-label={`View ${project.title} project details`} className="relative block min-w-0 border border-wire bg-ink/45 p-2 lg:col-span-5">
+                      <Link href={`/projects/${project.slug}`} transitionTypes={["nav-forward"]} data-cursor="open" aria-label={`View ${project.title} project details`} className="relative block min-w-0 border border-wire bg-ink/45 p-2 lg:col-span-5">
                         <CropMarks size="size-2.5" />
                         <div className="relative aspect-[16/10] overflow-hidden bg-navy">
                           {cover ? <Image src={cover} alt="" fill quality={85} sizes="(min-width: 1024px) 40vw, 100vw" className={`${project.cover.fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-700 motion-safe:group-hover:scale-[1.04]`} style={project.cover.position ? { objectPosition: project.cover.position } : undefined} /> : <CoverFallback title={project.title} drawingNo={number} />}

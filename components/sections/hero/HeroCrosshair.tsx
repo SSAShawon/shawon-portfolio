@@ -3,15 +3,14 @@
 import { useEffect, useRef } from "react";
 
 /**
- * A CAD crosshair that follows the mouse across the hero, with a live
- * coordinate readout. Mouse-only, skipped for reduced motion, never blocks
+ * CAD crosshair guide lines that follow the mouse across the hero.
+ * Mouse-only, skipped for reduced motion, never blocks
  * clicks, and the native cursor stays visible.
  */
 export function HeroCrosshair() {
   const rootRef = useRef<HTMLDivElement>(null);
   const xLineRef = useRef<HTMLSpanElement>(null);
   const yLineRef = useRef<HTMLSpanElement>(null);
-  const tagRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -28,10 +27,6 @@ export function HeroCrosshair() {
       const { x, y } = point;
       if (xLineRef.current) xLineRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
       if (yLineRef.current) yLineRef.current.style.transform = `translate3d(${x}px, 0, 0)`;
-      if (tagRef.current) {
-        tagRef.current.style.transform = `translate3d(${x + 14}px, ${y + 12}px, 0)`;
-        tagRef.current.textContent = `X ${String(Math.round(x)).padStart(4, "0")}  Y ${String(Math.round(y)).padStart(4, "0")}`;
-      }
     };
 
     const onMove = (event: PointerEvent) => {
@@ -63,10 +58,6 @@ export function HeroCrosshair() {
     >
       <span ref={xLineRef} className="absolute inset-x-0 top-0 h-px bg-cyan/20" />
       <span ref={yLineRef} className="absolute inset-y-0 left-0 w-px bg-cyan/20" />
-      <span
-        ref={tagRef}
-        className="eyebrow absolute left-0 top-0 whitespace-pre text-[0.625rem] text-cyan/80"
-      />
     </div>
   );
 }

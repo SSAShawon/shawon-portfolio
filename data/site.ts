@@ -42,9 +42,8 @@ export const site: SiteConfig = {
   availability: null,
 
   resume: {
-    // Generated from resume/resume.html (see README → "Resume"). If the file is
-    // ever missing, the buttons fall back to a "coming soon" note — rebuild
-    // after replacing it.
+    // Replace this PDF directly to update the resume (see README → "Resume").
+    // If it is missing, the buttons show a "coming soon" note instead.
     href: "/resume/shawon-resume.pdf",
     downloadName: "Shawon-Resume.pdf",
     openInNewTab: false,

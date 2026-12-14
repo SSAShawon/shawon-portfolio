@@ -123,7 +123,6 @@ export function ProjectSheet({
         {/* Decorative duplicate link — the "View Details" button is the accessible one. */}
         <Link
           href={href}
-          data-cursor="open"
           tabIndex={-1}
           aria-hidden="true"
           transitionTypes={["nav-forward"]}

@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { DrawingFrame } from "@/components/layout/DrawingFrame";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { PrecisionCursor } from "@/components/layout/PrecisionCursor";
+import { GlowCursor } from "@/components/layout/GlowCursor";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { site } from "@/data/site";
@@ -93,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <MotionProvider>
           <DrawingFrame />
-          <PrecisionCursor />
+          <GlowCursor />
           <Navbar resume={resume} menuFooter={<SocialLinks variant="icons" />} />
           <main id="main-content" tabIndex={-1} className="overflow-x-clip">
             {children}

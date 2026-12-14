@@ -1,15 +1,13 @@
 import type { Project } from "@/lib/types";
 
 /**
- * Projects — each entry becomes a card on the home page and a statically
- * generated page at /projects/[slug].
+ * Projects — the first three appear on the home page; every entry appears in
+ * the project archive and has a statically generated page at /projects/[slug].
  *
- * - The order here is the order on the page. Every third project (the 1st,
- *   4th, 7th…) is a full-width featured drawing and the rest pair up; a last
- *   project left without a partner also takes the full width.
- * - Put cover images in public/images/projects/ (16:10 works best). Use real
- *   screenshots only — if a cover file is missing, the card shows a hatched
- *   "Artwork pending" drawing instead of a broken image.
+ * - The first entry is featured, followed by the other two home selections.
+ * - Put cover images in public/images/projects/ (16:10 works best). Covers
+ *   may be screenshots, project artwork, or clearly labelled illustrations.
+ *   A missing image renders the "Artwork pending" fallback.
  * - Links set to `null` render as a clear "Not available" state, never as a
  *   clickable button.
  * - The case-study sections (goals, features, challenges, lessons,
@@ -18,6 +16,63 @@ import type { Project } from "@/lib/types";
  *   details page.
  */
 export const projects: Project[] = [
+  {
+    slug: "sspire",
+    title: "SSPIRE",
+    tagline: "A premium gaming destination, brought together on the web.",
+    summary: "Explore gaming zones, plan a session and discover Fit and Eats at this Khulna gaming destination.",
+    overview: [
+      "SSPIRE is a responsive website for a gaming destination in Khulna, Bangladesh. It brings five gaming zones, a searchable game library, session pricing, a fitness equipment showcase and a food menu together in one place.",
+      "Visitors can build a session request and see an estimated price. The request is generated in the browser and is not a confirmed reservation; availability must be confirmed by email. Login and dashboard screens are currently demonstrations.",
+    ],
+    cover: { src: "/images/projects/sspire-screen.jpg", alt: "SSPIRE homepage showing a neon-lit gaming arena and the heading Your next level starts here.", fit: "contain" },
+    stack: ["nextjs", "react", "typescript", "tailwindcss", "motion"],
+    year: "2026",
+    status: "In progress",
+    features: [
+      { title: "Explore the arena", description: "Browse five gaming zones, equipment and a searchable game library with platform filters." },
+      { title: "Session price planner", description: "Choose a zone, stations and duration to compare hourly and package estimates, including eligible group discounts." },
+      { title: "Fit and Eats", description: "Discover the compact fitness equipment showcase and browse the café menu by category." },
+      { title: "Interactive 3D experience", description: "The navigation links to a separate interactive 3D map experience." },
+    ],
+    links: { live: "https://sspire-ssas.vercel.app", repo: "https://github.com/SSAShawon/sspire" },
+  },
+  {
+    slug: "pizzahub",
+    title: "PizzaHub",
+    tagline: "A shared table for customers, vendors and administrators.",
+    summary: "A full-stack pizza ordering and restaurant management platform with dedicated customer, vendor and admin experiences.",
+    overview: [
+      "PizzaHub connects customers, vendors and administrators in a single pizza ordering and restaurant management platform. Customers can browse menus and place orders while vendors manage their menus and orders.",
+      "The project separates its Next.js frontend and Express backend into two repositories.",
+    ],
+    cover: { src: "/images/projects/pizzahub-screen.jpg", alt: "PizzaHub homepage with a pizza background and the heading A perfect slice of happiness.", fit: "contain" },
+    stack: ["nextjs", "react", "typescript", "tailwindcss", "nodejs", "express", "mongodb"],
+    features: [
+      { title: "Discover and order", description: "Browse, search and filter pizzas, place orders and review order history." },
+      { title: "Vendor workspace", description: "Vendors can manage menu items, availability and customer orders from a dedicated dashboard." },
+      { title: "Administration", description: "Admin tools cover users, vendors, menu moderation and transaction records." },
+    ],
+    links: { live: "https://pizzahub-ssas.vercel.app", repo: "https://github.com/SSAShawon/pizzahub-client", serverRepo: "https://github.com/SSAShawon/pizzahub-server" },
+  },
+  {
+    slug: "rupshora",
+    title: "Rupshora",
+    tagline: "Small acts, greater impact.",
+    summary: "A community service platform for discovering volunteering opportunities and taking part in local events.",
+    overview: [
+      "Rupshora helps people find community events, participate in volunteering opportunities and contribute to social change.",
+      "Visitors can explore and filter events, while authenticated users can create, manage and join them. The project has separate frontend and backend repositories.",
+    ],
+    cover: { src: "/images/projects/rupshora-screen.jpg", alt: "Rupshora homepage showing volunteers and the heading Small acts, greater impact.", fit: "contain" },
+    stack: ["nextjs", "react", "typescript", "tailwindcss", "express", "mongodb"],
+    features: [
+      { title: "Discover opportunities", description: "Browse events and search by title, description, location or organiser, with category filters." },
+      { title: "Create and join events", description: "Authenticated users can manage community events and view those they have joined." },
+      { title: "Community gallery", description: "Explore community moments in a photo gallery, with light and dark themes." },
+    ],
+    links: { live: "https://rupshora-khulna.vercel.app", repo: "https://github.com/SSAShawon/Rupshora", serverRepo: "https://github.com/SSAShawon/Rupshora-backend" },
+  },
   {
     slug: "journey-beyond",
     title: "Journey Beyond",
@@ -203,6 +258,48 @@ export const projects: Project[] = [
     ],
     // Repository and live URL are added once they exist and are verified.
     links: { live: null, repo: null },
+  },
+  {
+    slug: "bazar-dor",
+    title: "BazarDor",
+    tagline: "A clearer view of everyday market prices.",
+    summary: "A Bangla market price tracker for exploring products and following price changes.",
+    overview: ["BazarDor brings daily market prices, product details and price movements together in one place. Visitors can explore products by category and use account features to manage their profile."],
+    cover: { src: "/images/projects/bazar-dor.png", alt: "Market-themed artwork used on the BazarDor website." },
+    stack: ["nextjs", "react", "typescript", "tailwindcss", "mongodb"],
+    features: [
+      { title: "Market prices", description: "Browse product prices and units in Bangla and explore categories." },
+      { title: "Price movements", description: "See price changes and view individual product information." },
+    ],
+    links: { live: "https://bazar-dor-gules.vercel.app", repo: "https://github.com/SSAShawon/bazar-dor" },
+  },
+  {
+    slug: "fit-log",
+    title: "FITLOG",
+    tagline: "Find your workout. Build your plan.",
+    summary: "A workout library and planning app for discovering exercises and organising daily training.",
+    overview: ["FITLOG brings workout discovery and planning together. Browse workout details, add sessions to a daily plan and save exercises for later."],
+    cover: { src: "/images/projects/fit-log.png", alt: "Fitness banner artwork from the FITLOG project." },
+    stack: ["nextjs", "react", "typescript", "tailwindcss"],
+    features: [
+      { title: "Workout library", description: "Explore exercises by details such as muscle group, equipment, duration and difficulty." },
+      { title: "Today’s plan", description: "Add workouts to a daily plan, save them for later and sort planned workouts." },
+    ],
+    links: { live: "https://fit-log-blue.vercel.app", repo: "https://github.com/SSAShawon/fit-log" },
+  },
+  {
+    slug: "dev-stack",
+    title: "Dev Stack",
+    tagline: "Explore the tools. Build your stack.",
+    summary: "A web app for exploring technologies and assembling a personal development stack.",
+    overview: ["Dev Stack lets developers explore technologies, choose the tools they need and manage their own selection in one place."],
+    cover: { src: "/images/projects/dev-stack.png", alt: "Technology-themed banner artwork from the Dev Stack project." },
+    stack: ["react", "typescript", "tailwindcss", "vite"],
+    features: [
+      { title: "Technology explorer", description: "Browse technologies and choose the ones to add to your stack." },
+      { title: "Stack management", description: "Review and manage the technologies in your own selection." },
+    ],
+    links: { live: "https://dev-stack-one-weld.vercel.app", repo: "https://github.com/SSAShawon/dev-stack" },
   },
 ];
 

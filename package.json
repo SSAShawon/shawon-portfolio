@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
+    "@fontsource/architects-daughter": "^5.3.1",
     "lucide-react": "^1.57.0",
     "motion": "^14.2.0",
     "next": "16.4.1",

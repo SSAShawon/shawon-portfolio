@@ -26,6 +26,7 @@ type ProjectSheetProps = {
   /** Resolved cover path (null when the file is missing). */
   coverSrc: string | null;
   coverPosition?: string;
+  coverFit?: "cover" | "contain";
   status?: string | null;
   year?: string | null;
   /** Server-rendered tech tags. */
@@ -51,6 +52,7 @@ export function ProjectSheet({
   kicker,
   coverSrc,
   coverPosition,
+  coverFit = "cover",
   status,
   year,
   tags,
@@ -148,7 +150,7 @@ export function ProjectSheet({
                       fill
                       quality={85}
                       sizes={feature ? "(min-width: 1024px) 62vw, 100vw" : "(min-width: 1024px) 46vw, 100vw"}
-                      className="object-cover"
+                      className={coverFit === "contain" ? "object-contain" : "object-cover"}
                       style={coverPosition ? { objectPosition: coverPosition } : undefined}
                     />
                   ) : (

@@ -68,7 +68,7 @@ export function ProjectDetail({ project, index, total, coverSrc }: DetailProps) 
         <div className="shell">
           <div className="flex items-center justify-between gap-4 border-b border-wire pb-4">
             <Link
-              href="/#projects"
+              href="/projects"
               transitionTypes={["nav-back"]}
               className="group inline-flex min-h-11 items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] text-muted transition-colors [font-stretch:87.5%] hover:text-fg"
             >
@@ -139,7 +139,7 @@ export function ProjectDetail({ project, index, total, coverSrc }: DetailProps) 
                     preload
                     quality={85}
                     sizes="(min-width: 1536px) 1400px, 100vw"
-                    className="object-cover"
+                    className={project.cover.fit === "contain" ? "object-contain" : "object-cover"}
                     style={
                       project.cover.position
                         ? { objectPosition: project.cover.position }
@@ -429,13 +429,13 @@ export function MoreProjects({ current, projects, next }: MoreProjectsProps) {
           <div className="lg:col-span-4">
             <p className="eyebrow text-muted">All projects</p>
             <ButtonLink
-              href="/#projects"
+              href="/projects"
               transitionTypes={["nav-back"]}
               variant="secondary"
               className="mt-5"
             >
               <ArrowLeft aria-hidden="true" className="size-4" />
-              Back to the gallery
+              Back to all projects
             </ButtonLink>
           </div>
           <div className="min-w-0 lg:col-span-8">

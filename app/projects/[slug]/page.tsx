@@ -18,7 +18,7 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return { title: "Project not found" };
 
-  // The project's cover (a real screenshot) is its social preview. Open Graph
+  // The project's cover is its social preview. Open Graph
   // and Twitter get the same title, description and image so every platform
   // shows a consistent card.
   const cover = resolvePublicFile(project.cover.src);

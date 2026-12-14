@@ -172,6 +172,8 @@ export type Project = {
     alt: string;
     /** Optional focal point (CSS object-position), e.g. "30% 50%". */
     position?: string;
+    /** Use contain for screenshots that should remain fully visible. */
+    fit?: "cover" | "contain";
   };
   stack: TechRef[];
   year?: string | null;

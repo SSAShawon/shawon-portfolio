@@ -66,7 +66,7 @@ public/
   images/profile.jpg      Your photo (square, shown in the hero's circular "Detail A")
   images/projects/        Project covers
   resume/                 shawon-resume.pdf — the file the resume buttons download
-resume/resume.html        Source of the resume PDF (not served; see "Resume" below)
+resume/resume.html        Previous resume HTML (not the source of the current PDF)
 ```
 
 ---
@@ -99,14 +99,9 @@ Anything set to `null` is treated as **not configured**: it is never rendered as
 The resume lives at **`public/resume/shawon-resume.pdf`**. Visitors download it as
 `Shawon-Resume.pdf` (`site.resume.downloadName`) from the hero, the navbar and the mobile menu.
 
-It's generated from **`resume/resume.html`**, a self-contained page (fonts embedded) written for
-applicant-tracking systems: one column, real text, standard headings. Only add information you
-can stand behind. To update it:
-
-1. Edit the text in `resume/resume.html`.
-2. Open the file in Chrome or Edge → **Print** → Destination **Save as PDF**, Paper **A4**,
-   Margins **Default**, **Headers and footers off**.
-3. Save it over `public/resume/shawon-resume.pdf`, then rebuild.
+The current PDF was supplied directly. To update it, replace `public/resume/shawon-resume.pdf`
+with the new PDF and rebuild. The older `resume/resume.html` is retained for reference; it does
+not represent the current PDF and should not be used to regenerate it without updating its content.
 
 - Set `site.resume.openInNewTab: true` to open the PDF in a new tab instead of downloading it.
 - If the file is ever missing, the buttons stay visible and explain that the resume is coming

@@ -5,7 +5,6 @@ import { navItems } from "@/data/navigation";
 import { site } from "@/data/site";
 import { resolvePublicFile } from "@/lib/public-files";
 import { pad } from "@/lib/utils";
-import { HeroCrosshair } from "./HeroCrosshair";
 import { HeroHeading } from "./HeroHeading";
 import { Portrait } from "./Portrait";
 import { RoleScramble } from "./RoleScramble";
@@ -23,8 +22,6 @@ export function Hero() {
       tabIndex={-1}
       className="relative isolate overflow-hidden"
     >
-      <HeroCrosshair />
-
       <div className="shell relative flex min-h-svh flex-col pb-8 pt-[calc(var(--header-h)+1.75rem)] lg:pb-[calc(var(--frame-b)+1.25rem)] lg:pt-[calc(var(--header-h)+2rem)]">
         {/* Sheet label */}
         <div className="eyebrow flex animate-fade-in items-center justify-between gap-4 text-muted">

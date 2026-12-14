@@ -13,12 +13,6 @@ const nextConfig: NextConfig = {
     qualities: [75, 85],
   },
 
-  async redirects() {
-    // The project gallery lives on the home page. Send /projects there
-    // instead of showing a 404.
-    return [{ source: "/projects", destination: "/#projects", permanent: false }];
-  },
-
   turbopack: {
     rules: {
       "*.css": {

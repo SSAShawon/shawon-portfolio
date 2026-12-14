@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Architects_Daughter, IBM_Plex_Sans, Martian_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { DrawingFrame } from "@/components/layout/DrawingFrame";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -9,24 +9,24 @@ import { site } from "@/data/site";
 import { resolvePublicFile } from "@/lib/public-files";
 import "./globals.css";
 
-// Display + labels: monospaced, with width and weight axes.
-const martianMono = Martian_Mono({
-  subsets: ["latin"],
-  axes: ["wdth"],
+// Local font packages keep builds independent of Google Fonts availability.
+const martianMono = localFont({
+  src: "../node_modules/@fontsource-variable/martian-mono/files/martian-mono-latin-standard-normal.woff2",
+  weight: "100 800",
+  declarations: [{ prop: "font-stretch", value: "75% 112.5%" }],
   variable: "--font-martian",
   display: "swap",
 });
 
-// Body copy.
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
+const plexSans = localFont({
+  src: "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
+  weight: "100 700",
   variable: "--font-plex",
   display: "swap",
 });
 
-// Handwritten "redline" annotations.
-const architectsDaughter = Architects_Daughter({
-  subsets: ["latin"],
+const architectsDaughter = localFont({
+  src: "../node_modules/@fontsource/architects-daughter/files/architects-daughter-latin-400-normal.woff2",
   weight: "400",
   variable: "--font-architects",
   display: "swap",

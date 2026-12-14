@@ -4,7 +4,7 @@ A data-driven personal portfolio for **Shawon**, a CSE student and web developer
 **engineering blueprint**. Built with Next.js (App Router), TypeScript, Tailwind CSS, Motion for
 React and Lucide.
 
-![Portfolio hero](public/images/projects/personal-portfolio.jpg)
+![Portfolio hero](public/images/projects/personal-portfolio-homepage.jpg)
 
 - **A drawing set, not a template** — every section is a numbered sheet (`SHEET 01–07`) on navy
   drafting paper: cyan linework, dimension lines, title blocks, callout balloons and violet
@@ -44,6 +44,7 @@ npm run dev        # http://localhost:3000
 app/
   layout.tsx              Fonts, metadata, drawing frame, navbar, footer, motion provider
   page.tsx                Home: hero → about → skills → education → experience → projects → contact
+  projects/page.tsx       Complete project archive
   projects/[slug]/page.tsx  One statically generated detail drawing per project
   not-found.tsx           Custom 404 ("drawing not found")
   opengraph-image.tsx     Generated link-preview image (blueprint sheet)
@@ -160,15 +161,16 @@ shows an honest "next chapter" empty state. There's a commented example in the f
 
 ### 9. Projects — `data/projects.ts`
 
-Each project becomes a card on the home page and a page at `/projects/[slug]`. The gallery shows
-**Journey Beyond** (featured), **Materia Medica** and this **Personal Portfolio**.
+The first three projects become cards on the home page: **SSPIRE** (featured), **PizzaHub**, and
+**Rupshora**. Every entry appears in the archive at `/projects` and has a detail page at
+`/projects/[slug]`. Reorder the list to change the home-page selection and archive order.
 
 | Field                         | Notes                                                          |
 | ----------------------------- | -------------------------------------------------------------- |
 | `slug`                        | URL segment, lowercase with hyphens.                           |
 | `title`, `tagline`, `summary` | Card + page header copy.                                       |
 | `overview`                    | Paragraphs for the case study.                                 |
-| `cover`                       | Real screenshot in `public/images/projects/` (16:10). Optional `position` sets the focal point. Also used as the page's social-sharing image. |
+| `cover`                       | Project artwork or screenshot in `public/images/projects/` (16:10). Optional `position` sets the focal point. Also used as the page's social-sharing image. |
 | `stack`                       | Keys from `data/tech.ts` (with icons) or plain strings.        |
 | `year`, `status`, `role`      | Shown in the title block. `role` is optional and hidden when unset. |
 | `goals`, `features`           | Optional lists shown on the case study.                        |
@@ -186,10 +188,9 @@ clickable button.
 
 The **Personal Portfolio** entry is this site. It stays *In progress* with no live or repository
 link until the site is published — add both URLs once they exist and are verified. If a cover image
-is missing, a hatched "artwork pending" drawing is shown instead of a broken image. Every third
-project is a full-width featured drawing and the others pair up; a last project left without a
-partner also takes the full width, so the gallery never ends on a half-empty row. Drawing numbers
-(`SH-06-01`, …) are generated from the order of the list.
+is missing, a hatched "artwork pending" drawing is shown instead of a broken image. The first project is featured on the home page, with the next two shown below it. Drawing numbers
+(`SH-06-01`, …) are generated from the order of the list. Set `cover.fit` to `"contain"` to
+keep an entire screenshot visible in its frame.
 
 ---
 
@@ -216,7 +217,7 @@ Utilities: `eyebrow` (technical labels), `redline` (handwritten notes), `hatch` 
 hatching), `centerline-x/y` (dash-dot centre lines), `dashed-x`, `selection-box` (CAD selection
 outline), `text-outline`.
 
-Type — all self-hosted with `next/font`:
+Type — all self-hosted with `next/font/local` from installed Fontsource packages:
 
 - **Martian Mono** (variable width + weight) for display and labels. It's monospaced, so the hero
   name can animate from a hairline to full weight without shifting the layout.

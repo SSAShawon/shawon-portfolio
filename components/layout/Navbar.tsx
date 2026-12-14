@@ -28,7 +28,7 @@ export function Navbar({ resume, menuFooter }: NavbarProps) {
   const isHome = pathname === "/";
   const [activeSection, lockSection] = useActiveSection(sectionIds, isHome);
 
-  const currentId = isHome ? activeSection : pathname.startsWith("/projects/") ? "projects" : null;
+  const currentId = isHome ? activeSection : (pathname === "/projects" || pathname.startsWith("/projects/")) ? "projects" : null;
   const current = navItems.find((item) => item.id === currentId);
 
   return (

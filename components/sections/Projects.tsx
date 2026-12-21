@@ -8,7 +8,7 @@ import { resolvePublicFile } from "@/lib/public-files";
 import { pad } from "@/lib/utils";
 
 export function Projects() {
-  const selected = projects.slice(0, 3);
+  const selected = projects.slice(0, 4);
 
   return (
     <section
@@ -37,7 +37,7 @@ export function Projects() {
                 index={index}
                 total={projects.length}
                 drawingNo={drawingNumber(index)}
-                feature={featured}
+                feature={index < 2}
                 kicker={featured ? "Featured drawing" : "Detail drawing"}
                 coverSrc={resolvePublicFile(project.cover.src)}
                 coverPosition={project.cover.position}

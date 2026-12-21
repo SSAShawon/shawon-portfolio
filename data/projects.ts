@@ -1,10 +1,10 @@
 import type { Project } from "@/lib/types";
 
 /**
- * Projects — the first three appear on the home page; every entry appears in
+ * Projects — the first four appear on the home page; every entry appears in
  * the project archive and has a statically generated page at /projects/[slug].
  *
- * - The first entry is featured, followed by the other two home selections.
+ * - The first entry is featured, followed by the other three home selections.
  * - Put cover images in public/images/projects/ (16:10 works best). Covers
  *   may be screenshots, project artwork, or clearly labelled illustrations.
  *   A missing image renders the "Artwork pending" fallback.
@@ -36,6 +36,30 @@ export const projects: Project[] = [
       { title: "Interactive 3D experience", description: "The navigation links to a separate interactive 3D map experience." },
     ],
     links: { live: "https://sspire-ssas.vercel.app", repo: "https://github.com/SSAShawon/sspire" },
+  },
+  {
+    slug: "ss-afterplay",
+    title: "SS AFTERPLAY",
+    tagline: "A personal gaming archive for the worlds and stories that stay with you.",
+    summary: "A cinematic gaming archive to explore game collections, stories, characters and unforgettable moments.",
+    overview: [
+      "SS AFTERPLAY is a personal gaming archive designed around the stories, characters and memories that remain long after a game ends. It brings a curated game collection, individual stories, character profiles, memorable moments and journal entries into one atmospheric experience.",
+      "The collection supports search, filters, sorting and saved games, while story pages provide a more immersive reading experience. The archive also includes an admin interface for managing game entries. Some of the current archive content is sample material.",
+    ],
+    cover: {
+      src: "/images/projects/ss-afterplay-screen.jpg",
+      alt: "SS AFTERPLAY homepage with a cinematic gaming scene and the headline Not every journey ends when the game is over.",
+      fit: "contain",
+    },
+    stack: ["react", "typescript", "vite", "tailwindcss", "motion", "mongodb"],
+    status: "In progress",
+    features: [
+      { title: "Explore the collection", description: "Search, sort and filter the gaming archive by status, genre or platform, with grid and list views." },
+      { title: "Stories that stay", description: "Read individual game stories alongside dedicated pages for characters, memories and journal entries." },
+      { title: "Your saved shelf", description: "Bookmark games and return to a saved-only collection, with preferences stored in the browser." },
+      { title: "Archive management", description: "An admin interface manages game entries, with an API for published archive data." },
+    ],
+    links: { live: "https://ss-afterplay-ssas.vercel.app", repo: "https://github.com/SSAShawon/ss-afterplay" },
   },
   {
     slug: "pizzahub",

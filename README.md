@@ -156,8 +156,8 @@ shows an honest "next chapter" empty state. There's a commented example in the f
 
 ### 9. Projects — `data/projects.ts`
 
-The first four projects become cards on the home page: **SSPIRE** (featured), **SS AFTERPLAY**,
-**PizzaHub**, and **Rupshora**. Every entry appears in the archive at `/projects` and has a detail page at
+The first three projects become cards on the home page: **SSPIRE** (featured), **SS AFTERPLAY**,
+and **REDORA**. Every entry appears in the archive at `/projects` and has a detail page at
 `/projects/[slug]`. Reorder the list to change the home-page selection and archive order.
 
 | Field                         | Notes                                                          |
@@ -183,7 +183,7 @@ clickable button.
 
 The **Personal Portfolio** entry is this site. It stays *In progress* with no live or repository
 link until the site is published — add both URLs once they exist and are verified. If a cover image
-is missing, a hatched "artwork pending" drawing is shown instead of a broken image. The first project is featured on the home page, with the next three shown below it. Drawing numbers
+is missing, a hatched "artwork pending" drawing is shown instead of a broken image. The first project is featured on the home page, with the next two shown below it. Drawing numbers
 (`SH-06-01`, …) are generated from the order of the list. Set `cover.fit` to `"contain"` to
 keep an entire screenshot visible in its frame.
 

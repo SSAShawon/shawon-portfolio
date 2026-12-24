@@ -1,10 +1,10 @@
 import type { Project } from "@/lib/types";
 
 /**
- * Projects — the first four appear on the home page; every entry appears in
+ * Projects — the first three appear on the home page; every entry appears in
  * the project archive and has a statically generated page at /projects/[slug].
  *
- * - The first entry is featured, followed by the other three home selections.
+ * - The first entry is featured, followed by the other two home selections.
  * - Put cover images in public/images/projects/ (16:10 works best). Covers
  *   may be screenshots, project artwork, or clearly labelled illustrations.
  *   A missing image renders the "Artwork pending" fallback.
@@ -60,6 +60,30 @@ export const projects: Project[] = [
       { title: "Archive management", description: "An admin interface manages game entries, with an API for published archive data." },
     ],
     links: { live: "https://ss-afterplay-ssas.vercel.app", repo: "https://github.com/SSAShawon/ss-afterplay" },
+  },
+  {
+    slug: "redora",
+    title: "REDORA",
+    tagline: "Every drop. A new hope.",
+    summary: "A blood donation platform connecting donors and people in need across Bangladesh.",
+    overview: [
+      "REDORA brings donor discovery and blood donation requests together in one place. Visitors can search for donors by blood group and location, browse pending requests and explore information about blood donation.",
+      "The project combines a Next.js frontend with a separate Express and MongoDB backend. It includes role-aware dashboards for donors, volunteers and administrators, as well as funding and an AI donation guide.",
+    ],
+    cover: {
+      src: "/images/projects/redora-screen.jpg",
+      alt: "REDORA homepage showing the headline Be someone’s reason to live, donor search and an illustration of a blood donation.",
+      fit: "contain",
+    },
+    stack: ["nextjs", "react", "typescript", "tailwindcss", "motion", "express", "mongodb", "Better Auth", "Stripe"],
+    features: [
+      { title: "Find blood donors", description: "Search active donors by blood group, district and upazila, with an option to export the results as a PDF." },
+      { title: "Donation requests", description: "Browse pending requests, create and manage requests, and let eligible donors accept them." },
+      { title: "Role-aware dashboards", description: "Dedicated donor, volunteer and admin experiences help users manage requests and platform activity." },
+      { title: "Ask Buddy", description: "An AI-powered guide answers questions about blood donation, preparation and aftercare." },
+      { title: "Funding", description: "A Stripe-powered contribution flow supports the platform’s funding feature." },
+    ],
+    links: { live: "https://redora-ssas.vercel.app", repo: "https://github.com/SSAShawon/redora", serverRepo: "https://github.com/SSAShawon/redora-server" },
   },
   {
     slug: "pizzahub",

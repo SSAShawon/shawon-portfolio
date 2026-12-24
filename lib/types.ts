@@ -129,7 +129,7 @@ export type ExperienceEntry = {
   location?: string | null;
   /** e.g. "Jan 2026" */
   start: string;
-  /** `null` means "Present". */
+  /** `null` means open-ended; shown as "From [start]". */
   end: string | null;
   summary?: string;
   responsibilities: string[];

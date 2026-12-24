@@ -113,7 +113,7 @@ function WorkOrders({ entries }: { entries: ExperienceEntry[] }) {
                 {type.label}
               </span>
               <span className="ml-auto font-mono text-fg">
-                {entry.start} — {entry.end ?? "Present"}
+                {entry.end ? `${entry.start} — ${entry.end}` : `From ${entry.start}`}
               </span>
             </div>
 

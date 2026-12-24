@@ -151,8 +151,9 @@ institution, period and result **exactly as they appear on your certificates**. 
 ### 8. Experience — `data/experience.ts`
 
 Supports `employment`, `internship`, `volunteering` and `leadership` entries with role,
-organisation, dates, responsibilities, achievements and stack. While the list is empty, the section
-shows an honest "next chapter" empty state. There's a commented example in the file.
+organisation, dates, responsibilities, achievements and stack. The AAVIS IT & Care role is listed
+from its appointment date; open-ended roles show “From [start date]”. If the list is empty, the
+section shows an honest "next chapter" empty state. There's a commented example in the file.
 
 ### 9. Projects — `data/projects.ts`
 
